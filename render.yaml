@@ -1,0 +1,20 @@
+# Render 部署配置
+# 后勤资产管理系统 - 免费部署
+# 访问 https://render.com 注册并部署
+
+services:
+  - type: web
+    name: logistics-assets
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/api/data
+      sizeGB: 1
